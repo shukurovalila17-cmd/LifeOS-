@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "profile": {
+    "name": "Guest",
+    "avatar": "",
+    "theme": "light",
+    "language": "en"
+  },
+  "dashboard": {},
+  "tasks": [],
+  "habits": [],
+  "calendar": [],
+  "study": [],
+  "journal": [],
+  "water": [],
+  "sleep": [],
+  "mood": [],
+  "memories": [],
+  "settings": {}
+}

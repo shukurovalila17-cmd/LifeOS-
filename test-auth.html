@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auth Test - LifeOS</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        h1 {
+            margin-top: 0;
+            color: #333;
+        }
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        button {
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #4f46e5;
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 13px;
+        }
+        .test-result {
+            display: none;
+        }
+        .test-result.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-card">
+        <h1>🧪 LifeOS Authentication Test</h1>
+        <p>This page tests Supabase authentication integration.</p>
+
+        <div id="connectionStatus" class="status info">
+            ⏳ Checking connection...
+        </div>
+
+        <h2>Current Session</h2>
+        <div id="sessionInfo">
+            <p>Loading...</p>
+        </div>
+
+        <h2>Actions</h2>
+        <button onclick="testGetSession()">Get Session</button>
+        <button onclick="testGetUser()">Get User</button>
+        <button onclick="checkProfile()">Check Profile</button>
+        <button onclick="checkLeaderboard()">Check Leaderboard</button>
+        <button onclick="testLogout()">Logout</button>
+
+        <h2>Test Results</h2>
+        <div id="testResults"></div>
+    </div>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+
+    <script>
+        const statusEl = document.getElementById('connectionStatus');
+        const sessionEl = document.getElementById('sessionInfo');
+        const resultsEl = document.getElementById('testResults');
+
+        // Check connection
+        async function checkConnection() {
+            try {
+                if (typeof supabaseClient === 'undefined') {
+                    throw new Error('Supabase client not initialized');
+                }
+
+                const { data, error } = await supabaseClient.auth.getSession();
+                
+                if (error) throw error;
+
+                statusEl.className = 'status success';
+                statusEl.innerHTML = '✅ Connected to Supabase';
+
+                displaySession(data.session);
+
+            } catch (err) {
+                statusEl.className = 'status error';
+                statusEl.innerHTML = `❌ Connection failed: ${err.message}`;
+            }
+        }
+
+        function displaySession(session) {
+            if (!session) {
+                sessionEl.innerHTML = `
+                    <div class="status info">
+                        Not logged in. 
+                        <a href="login.html">Go to Login</a> | 
+                        <a href="register.html">Register</a>
+                    </div>
+                `;
+            } else {
+                sessionEl.innerHTML = `
+                    <div class="status success">
+                        <strong>Logged in as:</strong> ${session.user.email}<br>
+                        <strong>User ID:</strong> ${session.user.id}<br>
+                        <strong>Email Verified:</strong> ${session.user.email_confirmed_at ? 'Yes' : 'No'}
+                    </div>
+                `;
+            }
+        }
+
+        async function testGetSession() {
+            try {
+                const { data, error } = await supabaseClient.auth.getSession();
+                if (error) throw error;
+
+                addResult('Get Session', 'success', data);
+            } catch (err) {
+                addResult('Get Session', 'error', err);
+            }
+        }
+
+        async function testGetUser() {
+            try {
+                const { data: { user }, error } = await supabaseClient.auth.getUser();
+                if (error) throw error;
+
+                addResult('Get User', 'success', user);
+            } catch (err) {
+                addResult('Get User', 'error', err);
+            }
+        }
+
+        async function checkProfile() {
+            try {
+                const { data: { session } } = await supabaseClient.auth.getSession();
+                
+                if (!session) {
+                    throw new Error('Not logged in');
+                }
+
+                const { data, error } = await supabaseClient
+                    .from('profiles')
+                    .select('*')
+                    .eq('id', session.user.id)
+                    .single();
+
+                if (error) throw error;
+
+                addResult('Profile Check', 'success', data);
+            } catch (err) {
+                addResult('Profile Check', 'error', err);
+            }
+        }
+
+        async function checkLeaderboard() {
+            try {
+                const { data: { session } } = await supabaseClient.auth.getSession();
+                
+                if (!session) {
+                    throw new Error('Not logged in');
+                }
+
+                const { data, error } = await supabaseClient
+                    .from('leaderboard')
+                    .select('*')
+                    .eq('user_id', session.user.id)
+                    .single();
+
+                if (error) throw error;
+
+                addResult('Leaderboard Check', 'success', data);
+            } catch (err) {
+                addResult('Leaderboard Check', 'error', err);
+            }
+        }
+
+        async function testLogout() {
+            try {
+                const { error } = await supabaseClient.auth.signOut();
+                if (error) throw error;
+
+                addResult('Logout', 'success', 'Logged out successfully');
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1000);
+            } catch (err) {
+                addResult('Logout', 'error', err);
+            }
+        }
+
+        function addResult(testName, type, data) {
+            const resultDiv = document.createElement('div');
+            resultDiv.className = `status ${type}`;
+            resultDiv.innerHTML = `
+                <strong>${testName}:</strong><br>
+                <pre>${JSON.stringify(data, null, 2)}</pre>
+            `;
+            resultsEl.appendChild(resultDiv);
+        }
+
+        // Auto-check on load
+        checkConnection();
+    </script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+/* =====================================================
+   LifeOS Responsive
+   Desktop → Laptop → Tablet → Mobile
+===================================================== */
+
+/* ===========================
+   Large Desktop (1600px)
+=========================== */
+
+@media (max-width:1600px){
+
+.dashboard-grid{
+
+grid-template-columns:1.8fr 1fr;
+
+}
+
+.hero{
+
+grid-template-columns:1.3fr 1fr;
+
+}
+
+}
+
+/* ===========================
+   Laptop (1400px)
+=========================== */
+
+@media (max-width:1400px){
+
+.sidebar{
+
+width:250px;
+
+}
+
+.main-content{
+
+padding:28px;
+
+}
+
+.stats-grid{
+
+grid-template-columns:repeat(3,1fr);
+
+}
+
+.hero-left h1{
+
+font-size:38px;
+
+}
+
+}
+
+/* ===========================
+   Small Laptop (1200px)
+=========================== */
+
+@media (max-width:1200px){
+
+.dashboard-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.secondary-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.hero{
+
+grid-template-columns:1fr;
+
+}
+
+.hero-right{
+
+margin-top:20px;
+
+}
+
+.search-box{
+
+width:300px;
+
+}
+
+}
+
+/* ===========================
+   Tablet (992px)
+=========================== */
+
+@media (max-width:992px){
+
+.app{
+
+flex-direction:column;
+
+}
+
+.sidebar{
+
+position:relative;
+
+width:100%;
+
+height:auto;
+
+border-right:none;
+
+border-bottom:1px solid var(--border);
+
+padding:20px;
+
+}
+
+.sidebar-menu{
+
+flex-direction:row;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+}
+
+.nav-item{
+
+flex:1 1 140px;
+
+justify-content:center;
+
+}
+
+.profile{
+
+margin-top:20px;
+
+}
+
+.topbar{
+
+flex-direction:column;
+
+gap:20px;
+
+align-items:stretch;
+
+}
+
+.search-box{
+
+width:100%;
+
+}
+
+.topbar-right{
+
+justify-content:flex-end;
+
+}
+
+.stats-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+/* ===========================
+   Large Phone (768px)
+=========================== */
+
+@media (max-width:768px){
+
+.main-content{
+
+padding:18px;
+
+}
+
+.hero-left{
+
+padding:25px;
+
+}
+
+.hero-left h1{
+
+font-size:30px;
+
+}
+
+.hero-buttons{
+
+flex-direction:column;
+
+}
+
+.hero-mini-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.stats-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.planner-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.sleep-info{
+
+grid-template-columns:1fr;
+
+}
+
+.import-export{
+
+grid-template-columns:1fr;
+
+}
+
+.task-card{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:15px;
+
+}
+
+.task-actions{
+
+width:100%;
+
+justify-content:flex-end;
+
+}
+
+.widget{
+
+padding:20px;
+
+}
+
+}
+
+/* ===========================
+   Mobile (576px)
+=========================== */
+
+@media (max-width:576px){
+
+.logo{
+
+justify-content:center;
+
+}
+
+.logo-text{
+
+display:none;
+
+}
+
+.sidebar-menu{
+
+gap:8px;
+
+}
+
+.nav-item{
+
+padding:12px;
+
+font-size:14px;
+
+}
+
+.page-title h1{
+
+font-size:28px;
+
+}
+
+.page-title p{
+
+font-size:14px;
+
+}
+
+.search-box{
+
+padding:12px 16px;
+
+}
+
+.icon-btn{
+
+width:45px;
+
+height:45px;
+
+}
+
+.timer-display h1{
+
+font-size:46px;
+
+}
+
+.countdown-box h1{
+
+font-size:42px;
+
+}
+
+.modal{
+
+width:96%;
+
+border-radius:20px;
+
+}
+
+.modal-body{
+
+padding:20px;
+
+}
+
+}
+
+/* ===========================
+   Small Phone (390px)
+=========================== */
+
+@media (max-width:390px){
+
+.main-content{
+
+padding:14px;
+
+}
+
+.hero-left{
+
+padding:20px;
+
+}
+
+.hero-left h1{
+
+font-size:24px;
+
+}
+
+.widget{
+
+padding:16px;
+
+}
+
+.stat-card{
+
+padding:18px;
+
+}
+
+.stat-card h3{
+
+font-size:26px;
+
+}
+
+.primary-btn,
+
+.secondary-btn{
+
+width:100%;
+
+justify-content:center;
+
+}
+
+.floating-btn{
+
+width:55px;
+
+height:55px;
+
+font-size:20px;
+
+right:15px;
+
+bottom:15px;
+
+}
+
+.toast{
+
+min-width:100%;
+
+font-size:14px;
+
+}
+
+}

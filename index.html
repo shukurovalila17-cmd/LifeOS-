@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>LifeOS | Personal Productivity Dashboard</title>
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#12284C">
+
+    <!-- iOS "Add to Home Screen" support - Safari mostly ignores
+         manifest.json for standalone/icon behavior and needs these
+         Apple-specific tags instead -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="LifeOS">
+    <link rel="apple-touch-icon" href="assets/images/avatar.png">
+
+    <meta name="description"
+          content="LifeOS - Premium Personal Productivity Operating System">
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- ===================================================== -->
+<!-- SIDEBAR -->
+<!-- ===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+
+            🌸
+
+        </div>
+
+        <div class="logo-text">
+
+            <h2>LifeOS</h2>
+
+            <p>Personal OS</p>
+
+        </div>
+
+    </div>
+
+    <nav class="sidebar-menu">
+
+        <a href="#" class="nav-item active" data-view="dashboard">
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>Dashboard</span>
+
+        </a>
+
+        <a href="#" class="nav-item" data-view="tasks">
+
+            <i class="fa-solid fa-list-check"></i>
+
+            <span>Tasks</span>
+
+        </a>
+
+        <a href="#" class="nav-item" data-view="habits">
+
+            <i class="fa-solid fa-fire"></i>
+
+            <span>Habits</span>
+
+        </a>
+
+        <a href="#" class="nav-item" data-view="calendar">
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            <span>Calendar</span>
+
+        </a>
+
+        <a href="#" class="nav-item" data-view="study">
+
+            <i class="fa-solid fa-book-open"></i>
+
+            <span>Study</span>
+
+        </a>
+
+        <a href="#" class="nav-item" data-view="analytics">
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            <span>Analytics</span>
+
+        </a>
+
+        <a href="#" class="nav-item" data-view="chat">
+
+            <i class="fa-solid fa-comments"></i>
+
+            <span>Chat</span>
+
+        </a>
+
+        <a href="#" class="nav-item" data-view="health">
+
+            <i class="fa-solid fa-heart"></i>
+
+            <span>Health</span>
+
+        </a>
+
+        <a href="#" class="nav-item" data-view="memories">
+
+            <i class="fa-solid fa-images"></i>
+
+            <span>Memories</span>
+
+        </a>
+
+        <a href="#" class="nav-item" data-view="notes">
+
+            <i class="fa-solid fa-note-sticky"></i>
+
+            <span>Notes</span>
+
+        </a>
+
+        <a href="#" class="nav-item" data-view="settings">
+
+            <i class="fa-solid fa-gear"></i>
+
+            <span>Settings</span>
+
+        </a>
+
+        <a href="#" class="nav-item" data-view="leaderboard">
+
+            <i class="fa-solid fa-ranking-star"></i>
+
+            <span>Leaderboard</span>
+
+        </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+
+        <div class="profile">
+
+            <img id="profileAvatar"
+                 src="assets/images/avatar.png"
+                 alt="Avatar">
+
+            <div>
+
+                <h4 id="profileName">Nilufar</h4>
+
+                <span>Premium User</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+<!-- ===================================================== -->
+<!-- MAIN -->
+<!-- ===================================================== -->
+
+<main class="main-content">
+
+<div id="verifyEmailBanner" class="verify-email-banner">
+
+    <i class="fa-solid fa-triangle-exclamation"></i>
+
+    <span>Please verify your email address to secure your account.</span>
+
+    <button id="resendVerificationBtn">Resend Email</button>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- TOPBAR -->
+<!-- ===================================================== -->
+
+<header class="topbar">
+
+<div class="search-box">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+<input
+    id="globalSearch"
+    type="text"
+    placeholder="Search anything...">
+
+
+</div>
+<div class="task-filters">
+
+    <select id="priorityFilter">
+
+        <option value="all">All Priorities</option>
+
+        <option value="high">High</option>
+
+        <option value="medium">Medium</option>
+
+        <option value="low">Low</option>
+
+    </select>
+
+    <select id="categoryFilter">
+
+        <option value="all">All Categories</option>
+
+        <option value="Study">Study</option>
+
+        <option value="Work">Work</option>
+
+        <option value="Personal">Personal</option>
+
+        <option value="Health">Health</option>
+
+        <option value="General">General</option>
+
+    </select>
+
+    <select id="statusFilter">
+
+        <option value="all">All Tasks</option>
+
+        <option value="completed">Completed</option>
+
+        <option value="pending">Pending</option>
+
+    </select>
+
+</div>
+
+<div class="topbar-right">
+
+<button class="icon-btn">
+
+<i class="fa-solid fa-bell"></i>
+
+</button>
+
+<button class="icon-btn" id="darkModeToggle">
+
+<i class="fa-solid fa-moon"></i>
+
+</button>
+<button
+    class="icon-btn"
+    onclick="Modal.open('taskModal')">
+
+    <i class="fa-solid fa-plus"></i>
+
+</button>
+
+
+</div>
+
+</header>
+
+<!-- ===================================================== -->
+<!-- DASHBOARD START -->
+<!-- ===================================================== -->
+
+<section class="dashboard">
+
+
+<!-- ===================================================== -->
+<!-- HERO SECTION -->
+<!-- ===================================================== -->
+
+<section class="hero" data-view="dashboard">
+
+    <div class="hero-left">
+
+        <div class="hero-date">
+
+            <span id="currentDay">
+                Monday
+            </span>
+
+            <span class="dot">•</span>
+
+            <span id="currentDate">
+                July 13, 2026
+            </span>
+
+        </div>
+
+        <h1>
+            <span id="greetingText">Good Morning,</span>
+            <span class="accent" id="greetingName">
+                Nilufar 👋
+            </span>
+        </h1>
+
+        <p class="hero-description">
+
+            Small progress every day leads to big results.
+            Stay focused and make today count.
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <button
+            class="primary-btn"
+            onclick="Modal.open('taskModal')">
+
+                <i class="fa-solid fa-plus"></i>
+
+                New Task
+
+            </button>
+
+            <button class="secondary-btn" data-goto-view="calendar">
+
+                <i class="fa-solid fa-calendar-days"></i>
+
+                Calendar
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- HERO RIGHT -->
+
+    <div class="hero-right">
+
+        <!-- Productivity Ring -->
+
+        <div class="productivity-card">
+
+            <h3>
+                Today's Productivity
+            </h3>
+
+            <div class="progress-ring">
+
+                <svg
+                    width="170"
+                    height="170">
+
+                    <circle
+
+                        cx="85"
+
+                        cy="85"
+
+                        r="70"
+
+                        class="ring-bg">
+
+                    </circle>
+
+                    <circle
+
+                        cx="85"
+
+                        cy="85"
+
+                        r="70"
+
+                        id="ringProgress"
+
+                        class="ring-progress"
+
+                        stroke-dasharray="440"
+
+                        stroke-dashoffset="88">
+
+                    </circle>
+
+                </svg>
+
+                <div class="ring-text">
+
+                    <h2 id="todayScore">
+                        80%
+                    </h2>
+
+                    <span>
+                        Completed
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="level-badge">
+
+                <span id="levelText">Level 1</span>
+
+                <div class="xp-bar">
+                    <div id="xpBarFill" class="xp-bar-fill"></div>
+                </div>
+
+                <span id="xpText" class="xp-text">0 / 100 XP</span>
+
+            </div>
+
+        </div>
+
+        <!-- INFO CARDS -->
+
+        <div class="hero-mini-grid">
+
+            <div class="mini-card">
+
+                <i class="fa-solid fa-cloud-sun"></i>
+
+                <h4>Weather</h4>
+
+                <p>27°C</p>
+
+            </div>
+
+            <div class="mini-card">
+
+                <i class="fa-solid fa-droplet"></i>
+
+                <h4>Water</h4>
+
+                <p>1.5L / 2L</p>
+
+            </div>
+
+            <div class="mini-card">
+
+                <i class="fa-solid fa-moon"></i>
+
+                <h4>Sleep</h4>
+
+                <p>7h 45m</p>
+
+            </div>
+
+            <div class="mini-card">
+
+                <i class="fa-solid fa-book-open"></i>
+
+                <h4>Study</h4>
+
+                <p>3.5 Hours</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- DAILY QUOTE -->
+<!-- ===================================================== -->
+
+<section class="daily-quote" data-view="dashboard">
+
+    <i class="fa-solid fa-quote-left"></i>
+
+    <p id="dailyQuote">
+
+        "Success doesn't come from what you do occasionally.
+        It comes from what you do consistently."
+
+    </p>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- KPI SECTION -->
+<!-- ===================================================== -->
+
+<section class="stats-section" data-view="dashboard">
+
+    <div class="section-header">
+
+        <div>
+            <h2>Dashboard Overview</h2>
+            <p>Your productivity at a glance</p>
+        </div>
+
+        <button class="view-report-btn">
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            Weekly Report
+
+        </button>
+
+    </div>
+
+    <div class="stats-grid">
+
+        <!-- Today's Score -->
+
+        <article class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon pink">
+
+                    <i class="fa-solid fa-bolt"></i>
+
+                </div>
+
+                <span class="trend up">
+                    +8%
+                </span>
+
+            </div>
+
+            <h3 id="todayScoreValue">82%</h3>
+
+            <p>Today's Score</p>
+
+        </article>
+
+        <!-- Weekly Progress -->
+
+        <article class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon purple">
+
+                    <i class="fa-solid fa-chart-column"></i>
+
+                </div>
+
+                <span class="trend up">
+
+                    +12%
+
+                </span>
+
+            </div>
+
+            <h3 id="weeklyProgress">
+
+                74%
+
+            </h3>
+            <div class="progress-bar">
+
+    <div
+        id="taskProgressFill"
+        class="progress-fill">
+    </div>
+
+</div>
+
+            <p>Weekly Progress</p>
+
+        </article>
+
+        <!-- Current Streak -->
+
+        <article class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon orange">
+
+                    <i class="fa-solid fa-fire"></i>
+
+                </div>
+
+                <span class="trend">
+
+                    🔥
+
+                </span>
+
+            </div>
+
+            <h3 id="currentStreak">
+
+                12 Days
+
+            </h3>
+
+            <p>Current Streak</p>
+
+        </article>
+
+        <!-- Longest Streak -->
+
+        <article class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon red">
+
+                    <i class="fa-solid fa-trophy"></i>
+
+                </div>
+
+                <span class="trend">
+
+                    Best
+
+                </span>
+
+            </div>
+
+            <h3 id="bestStreak">
+
+                38 Days
+
+            </h3>
+
+            <p>Longest Streak</p>
+
+        </article>
+
+        <!-- Completed Tasks -->
+
+        <article class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon green">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
+
+                <span class="trend up">
+
+                    +5
+
+                </span>
+
+            </div>
+
+            <h3 id="completedTasks">
+
+                18
+
+            </h3>
+
+            <p>Completed Tasks</p>
+
+        </article>
+
+        <!-- Pending Tasks -->
+
+        <article class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon yellow">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                </div>
+
+                <span class="trend down">
+
+                    4
+
+                </span>
+
+            </div>
+
+            <h3 id="pendingTasks">
+
+                4
+
+            </h3>
+
+            <p>Pending Tasks</p>
+
+        </article>
+
+        <!-- Study Hours -->
+
+        <article class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon blue">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                </div>
+
+                <span class="trend up">
+
+                    +2h
+
+                </span>
+
+            </div>
+
+            <h3 id="studyHours">
+
+                5.5 h
+
+            </h3>
+
+            <p>Study Hours</p>
+
+        </article>
+
+        <!-- Water Intake -->
+
+        <article class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon cyan">
+
+                    <i class="fa-solid fa-droplet"></i>
+
+                </div>
+
+                <span class="trend">
+
+                    75%
+
+                </span>
+
+            </div>
+
+            <h3 id="waterValue">
+
+                1.5L
+
+            </h3>
+
+            <p>Water Intake</p>
+
+        </article>
+
+        <!-- Sleep -->
+
+        <article class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon dark">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </div>
+
+                <span class="trend">
+
+                    😴
+
+                </span>
+
+            </div>
+
+            <h3 id="sleepHours">
+
+                7h 45m
+
+            </h3>
+
+            <p>Sleep Hours</p>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- AI SUMMARY -->
+<!-- ===================================================== -->
+
+<section class="widget ai-summary" data-view="dashboard">
+
+    <div class="widget-header">
+
+        <h2><i class="fa-solid fa-wand-magic-sparkles"></i> AI Summary</h2>
+
+    </div>
+
+    <p id="aiSummaryGreeting" class="ai-summary-greeting">
+        Good Morning, Nilufar 👋
+    </p>
+
+    <div class="ai-summary-stats" id="aiSummaryStats">
+        <!-- JS yaratadi -->
+    </div>
+
+    <p class="ai-summary-suggestion">
+        <i class="fa-solid fa-lightbulb"></i>
+        <span id="aiSummarySuggestion">Keep going - you're doing great.</span>
+    </p>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- QUICK ACTIONS -->
+<!-- ===================================================== -->
+
+<section class="quick-actions" data-view="dashboard">
+
+    <button class="quick-action-btn" onclick="Modal.open('taskModal')">
+        <i class="fa-solid fa-plus"></i>
+        New Task
+    </button>
+
+    <button class="quick-action-btn" data-goto-view="habits">
+        <i class="fa-solid fa-fire"></i>
+        Add Habit
+    </button>
+
+    <button class="quick-action-btn" id="quickAddMemory">
+        <i class="fa-solid fa-image"></i>
+        Add Memory
+    </button>
+
+    <button class="quick-action-btn" data-goto-view="study">
+        <i class="fa-solid fa-mug-hot"></i>
+        Start Pomodoro
+    </button>
+
+    <button class="quick-action-btn" data-goto-view="calendar">
+        <i class="fa-solid fa-calendar-days"></i>
+        Open Calendar
+    </button>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- TODAY'S OVERVIEW -->
+<!-- ===================================================== -->
+
+<section class="dashboard-grid overview-grid" data-view="dashboard">
+
+    <div class="widget mini-overview">
+
+        <div class="widget-header">
+            <h2>Today's Tasks</h2>
+            <button class="widget-btn" data-goto-view="tasks">View All</button>
+        </div>
+
+        <div id="dashboardTodayTasks" class="mini-list">
+            <!-- JS yaratadi -->
+        </div>
+
+    </div>
+
+    <div class="widget mini-overview">
+
+        <div class="widget-header">
+            <h2>Today's Habits</h2>
+            <button class="widget-btn" data-goto-view="habits">View All</button>
+        </div>
+
+        <div id="dashboardTodayHabits" class="mini-list">
+            <!-- JS yaratadi -->
+        </div>
+
+    </div>
+
+    <div class="widget mini-overview">
+
+        <div class="widget-header">
+            <h2>Calendar Preview</h2>
+            <button class="widget-btn" data-goto-view="calendar">Open</button>
+        </div>
+
+        <div id="dashboardCalendarPreview" class="mini-calendar">
+            <!-- JS yaratadi -->
+        </div>
+
+    </div>
+
+    <div class="widget mini-overview">
+
+        <div class="widget-header">
+            <h2>This Week</h2>
+        </div>
+
+        <canvas id="dashboardWeeklyChart"></canvas>
+
+    </div>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- ACHIEVEMENTS -->
+<!-- ===================================================== -->
+
+<section class="widget achievements-widget" data-view="dashboard">
+
+    <div class="widget-header">
+        <h2><i class="fa-solid fa-trophy"></i> Achievements</h2>
+    </div>
+
+    <div id="achievementsList" class="achievements-grid">
+        <!-- JS yaratadi -->
+    </div>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- SECOND DASHBOARD GRID -->
+<!-- ===================================================== -->
+
+<section class="dashboard-grid secondary-grid">
+
+
+    <!-- ========================= -->
+    <!-- LEFT COLUMN -->
+    <!-- ========================= -->
+
+    <div class="left-column">
+
+
+        <section class="widget tasks-widget" data-view="tasks">
+ 
+            <div class="widget-header">
+ 
+                <h2>Tasks</h2>
+ 
+                <button class="widget-btn" id="openTaskModal" onclick="Modal.open('taskModal')">
+ 
+                    <i class="fa-solid fa-plus"></i>
+ 
+                    Add Task
+ 
+                </button>
+ 
+            </div>
+
+            <div class="task-tabs">
+
+                <button class="task-tab active" data-task-tab="active">Active</button>
+                <button class="task-tab" data-task-tab="archived">Archived</button>
+                <button class="task-tab" data-task-tab="trash">Trash</button>
+
+            </div>
+ 
+            <div class="task-list" id="taskList">
+ 
+                <!-- JS yaratadi -->
+ 
+            </div>
+ 
+        </section>
+        <section class="habit-section" data-view="habits">
+
+    <div class="widget-header">
+
+        <h2>Daily Habits</h2>
+
+    </div>
+
+    <!-- STATS ROW -->
+
+    <div class="habit-stats-row">
+
+        <div class="habit-ring-card">
+
+            <div class="progress-ring small">
+
+                <svg width="110" height="110">
+
+                    <circle cx="55" cy="55" r="45" class="ring-bg"></circle>
+
+                    <circle cx="55" cy="55" r="45" id="habitRingProgress"
+                        class="ring-progress"
+                        stroke-dasharray="283"
+                        stroke-dashoffset="283">
+                    </circle>
+
+                </svg>
+
+                <div class="ring-text">
+                    <h3 id="habitDailyGoalText">0/0</h3>
+                    <span>Daily Goal</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="habit-stat-card">
+            <i class="fa-solid fa-fire"></i>
+            <h3 id="habitStatBestStreak">0</h3>
+            <p>Best Streak</p>
+        </div>
+
+        <div class="habit-stat-card">
+            <i class="fa-solid fa-list-check"></i>
+            <h3 id="habitStatTotal">0</h3>
+            <p>Total Habits</p>
+        </div>
+
+        <div class="habit-stat-card">
+            <i class="fa-solid fa-chart-simple"></i>
+            <h3 id="habitStatWeekRate">0%</h3>
+            <p>Weekly Rate</p>
+        </div>
+
+        <div class="habit-goal-card">
+
+            <div class="habit-goal-header">
+                <span>Weekly Goal</span>
+                <span id="habitWeeklyGoalText">0/0</span>
+            </div>
+
+            <div class="progress-bar">
+                <div id="habitWeeklyGoalFill" class="progress-fill"></div>
+            </div>
+
+            <button id="habitGoalSettingsBtn" class="widget-btn small">
+                <i class="fa-solid fa-gear"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- GOAL SETTINGS (hidden by default) -->
+
+    <div id="habitGoalSettings" class="habit-goal-settings" style="display:none;">
+
+        <label>
+            Daily Goal
+            <input id="habitDailyGoalInput" type="number" min="1">
+        </label>
+
+        <label>
+            Weekly Goal
+            <input id="habitWeeklyGoalInput" type="number" min="1">
+        </label>
+
+        <button id="habitGoalSave" class="primary-btn">Save Goals</button>
+
+    </div>
+
+    <!-- HEATMAP -->
+
+    <div class="habit-heatmap-wrap">
+
+        <h3>Activity</h3>
+
+        <div id="habitHeatmap" class="habit-heatmap">
+            <!-- JS yaratadi -->
+        </div>
+
+    </div>
+
+    <!-- ADD HABIT -->
+
+    <form id="habitForm">
+
+        <input
+            id="habitName"
+            type="text"
+            placeholder="New Habit">
+
+        <button type="submit">
+
+            Add Habit
+
+        </button>
+
+    </form>
+
+    <div id="habitList"></div>
+
+</section>
+        <!-- ========================= -->
+        <!-- STUDY TRACKER -->
+        <!-- ========================= -->
+
+        <section class="widget study-progress-widget" data-view="study">
+
+            <div class="widget-header">
+                <h2>Study Progress</h2>
+            </div>
+
+            <div class="study-progress-row">
+
+                <div class="study-stat-card">
+                    <i class="fa-solid fa-book"></i>
+                    <h3 id="studyStatSubjects">0</h3>
+                    <p>Subjects</p>
+                </div>
+
+                <div class="study-stat-card">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <h3 id="studyStatAvgProgress">0%</h3>
+                    <p>Avg. Completion</p>
+                </div>
+
+                <div class="study-stat-card">
+                    <i class="fa-solid fa-clock"></i>
+                    <h3 id="studyStatHours">0h</h3>
+                    <p>Total Study Time</p>
+                </div>
+
+                <div class="study-stat-card">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <h3 id="studyStatDueCards">0</h3>
+                    <p>Cards Due Today</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="widget study-widget" data-view="study">
+
+            <div class="widget-header">
+
+                <h2>Subjects</h2>
+
+                <button class="widget-btn" id="addSubjectBtn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Subject
+
+                </button>
+
+            </div>
+
+            <div class="study-list" id="subjectList">
+
+                <!-- JS yaratadi -->
+
+            </div>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- IMAT PLANNER -->
+        <!-- ========================= -->
+
+        <section class="widget imat-widget" data-view="study">
+
+            <div class="widget-header">
+
+                <h2>IMAT Planner</h2>
+
+                <span id="imatOverallProgress" class="imat-overall">0%</span>
+
+            </div>
+
+            <div id="imatSections" class="imat-sections">
+                <!-- JS yaratadi -->
+            </div>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- FLASHCARDS -->
+        <!-- ========================= -->
+
+        <section class="widget flashcards-widget" data-view="study">
+
+            <div class="widget-header">
+
+                <h2>Flashcards</h2>
+
+                <button class="widget-btn" id="addFlashcardBtn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    New Card
+
+                </button>
+
+            </div>
+
+            <div class="flashcard-tabs">
+
+                <button class="flashcard-tab active" data-fc-tab="review">Review Queue</button>
+                <button class="flashcard-tab" data-fc-tab="all">All Cards</button>
+
+            </div>
+
+            <div id="flashcardArea" class="flashcard-area">
+
+                <!-- JS yaratadi -->
+
+            </div>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- POMODORO -->
+        <!-- ========================= -->
+
+        <section class="widget pomodoro-widget" data-view="study">
+
+            <div class="widget-header">
+
+                <h2>Pomodoro Timer</h2>
+
+            </div>
+
+            <select id="pomodoroSubject" class="pomodoro-subject-select">
+
+                <option value="">No Subject</option>
+
+            </select>
+
+            <div class="timer-display">
+
+                <h1 id="pomodoroTime">
+
+                    25:00
+
+                </h1>
+
+                <p id="pomodoroMode">Focus Session</p>
+
+            </div>
+
+            <div class="timer-buttons">
+
+                <button id="startPomodoro">
+
+                    <i class="fa-solid fa-play"></i>
+
+                    Start
+
+                </button>
+
+                <button id="pausePomodoro">
+
+                    <i class="fa-solid fa-pause"></i>
+
+                    Pause
+
+                </button>
+
+                <button id="resetPomodoro">
+
+                    <i class="fa-solid fa-rotate-left"></i>
+
+                    Reset
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- RIGHT COLUMN -->
+    <!-- ========================= -->
+
+    <div class="right-column">
+
+        <!-- ========================= -->
+        <!-- CHAT -->
+        <!-- ========================= -->
+
+        <section class="widget chat-widget" data-view="chat">
+
+            <div class="widget-header">
+
+                <h2><i class="fa-solid fa-comments"></i> Team Chat</h2>
+
+                <span class="widget-subtitle">
+                    <span id="chatOnlineDot" class="online-dot"></span>
+                    <span id="chatStatus">Live</span>
+                </span>
+
+            </div>
+
+            <div id="chatMessages" class="chat-messages">
+                <!-- JS yaratadi -->
+            </div>
+
+            <div id="chatTypingIndicator" class="chat-typing-indicator"></div>
+
+            <div id="chatImagePreview" class="chat-image-preview" style="display:none;">
+
+                <img id="chatImagePreviewImg" src="" alt="">
+                <button type="button" id="chatImageRemoveBtn"><i class="fa-solid fa-xmark"></i></button>
+
+            </div>
+
+            <form id="chatForm" class="chat-input-row">
+
+                <label class="chat-attach-btn" for="chatImageInput">
+                    <i class="fa-solid fa-paperclip"></i>
+                </label>
+                <input id="chatImageInput" type="file" accept="image/*" style="display:none;">
+
+                <input id="chatInput" type="text" placeholder="Message the team..." autocomplete="off" required>
+
+                <button type="submit">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- MOOD -->
+        <!-- ========================= -->
+
+        <section class="widget mood-widget" data-view="health">
+
+            <div class="widget-header">
+
+                <h2>Today's Mood</h2>
+
+            </div>
+
+            <div class="mood-list">
+
+                <button data-mood="great">😀</button>
+
+                <button data-mood="good">😊</button>
+
+                <button data-mood="okay">😐</button>
+
+                <button data-mood="sad">😔</button>
+
+                <button data-mood="tired">😴</button>
+
+            </div>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- WATER -->
+        <!-- ========================= -->
+
+        <section class="widget water-widget" data-view="health">
+
+            <div class="widget-header">
+
+                <h2>Water Intake</h2>
+
+            </div>
+
+            <h2 id="waterCounter">
+
+                1500 ml / 2000 ml
+
+            </h2>
+
+            <button id="addWater">
+
+                +250 ml
+
+            </button>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- SLEEP -->
+        <!-- ========================= -->
+
+        <section class="widget sleep-widget" data-view="health">
+
+            <div class="widget-header">
+
+                <h2>Sleep Tracker</h2>
+
+            </div>
+
+            <div class="sleep-info">
+
+                <div>
+
+                    <small>Sleep</small>
+
+                    <h3 id="sleepBedTime">--:--</h3>
+
+                </div>
+
+                <div>
+
+                    <small>Wake Up</small>
+
+                    <h3 id="sleepWakeTime">--:--</h3>
+
+                </div>
+
+                <div>
+
+                    <small>Duration</small>
+
+                    <h3 id="sleepDuration">-- h</h3>
+
+                </div>
+
+            </div>
+
+            <button id="logSleepBtn" class="widget-btn">
+                <i class="fa-solid fa-plus"></i>
+                Log Last Night's Sleep
+            </button>
+
+        </section>
+
+    </div>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- THIRD DASHBOARD GRID -->
+<!-- ===================================================== -->
+
+<section class="dashboard-grid third-grid">
+
+    <!-- ========================= -->
+    <!-- LEFT COLUMN -->
+    <!-- ========================= -->
+
+    <div class="left-column">
+
+        <!-- ANALYTICS -->
+
+        <section class="widget analytics-widget" data-view="analytics">
+
+            <div class="widget-header">
+
+                <h2>Analytics</h2>
+
+            </div>
+
+            <div class="analytics-range-tabs">
+
+                <button class="analytics-range-tab active" data-analytics-range="week">Weekly</button>
+                <button class="analytics-range-tab" data-analytics-range="month">Monthly</button>
+                <button class="analytics-range-tab" data-analytics-range="year">Yearly</button>
+
+            </div>
+
+            <canvas id="weeklyChart"></canvas>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- TREND CARDS -->
+        <!-- ========================= -->
+
+        <section class="widget analytics-trend-widget" data-view="analytics">
+
+            <div class="widget-header">
+                <h2>Trends</h2>
+            </div>
+
+            <div id="analyticsTrendGrid" class="analytics-trend-grid">
+                <!-- JS yaratadi -->
+            </div>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- ACTIVITY HEATMAP -->
+        <!-- ========================= -->
+
+        <section class="widget analytics-heatmap-widget" data-view="analytics">
+
+            <div class="widget-header">
+                <h2>Activity Heatmap</h2>
+                <span class="widget-subtitle">Tasks + Habits + Study combined</span>
+            </div>
+
+            <div id="analyticsHeatmap" class="habit-heatmap">
+                <!-- JS yaratadi -->
+            </div>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- PREDICTION -->
+        <!-- ========================= -->
+
+        <section class="widget analytics-prediction-widget" data-view="analytics">
+
+            <div class="widget-header">
+                <h2><i class="fa-solid fa-wand-magic-sparkles"></i> Prediction</h2>
+            </div>
+
+            <p id="analyticsPrediction" class="analytics-prediction-text">
+                Keep using LifeOS to unlock predictions.
+            </p>
+
+        </section>
+
+        <!-- COUNTDOWN -->
+
+        <section class="widget countdown-widget" data-view="study">
+
+            <div class="widget-header">
+
+                <h2 id="countdownName">Exam Day</h2>
+
+            </div>
+
+            <div class="countdown-box">
+
+                <h1 id="countdownDays">
+
+                    --
+
+                </h1>
+
+                <p>Days Remaining</p>
+
+            </div>
+
+            <div class="countdown-settings">
+
+                <input id="examName" type="text" placeholder="Exam name (e.g. IMAT)">
+                <input id="examDateInput" type="date">
+                <button id="saveExamDate" class="secondary-btn">Save</button>
+
+            </div>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- REVISION PLANNER -->
+        <!-- ========================= -->
+
+        <section class="widget revision-widget" data-view="study">
+
+            <div class="widget-header">
+
+                <h2>Revision Planner</h2>
+
+            </div>
+
+            <form id="revisionForm" class="revision-form">
+
+                <input id="revisionSubject" type="text" placeholder="Subject / Topic" required>
+                <input id="revisionDate" type="date" required>
+                <button type="submit" class="widget-btn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add
+                </button>
+
+            </form>
+
+            <div id="revisionList" class="revision-list">
+                <!-- JS yaratadi -->
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- RIGHT COLUMN -->
+    <!-- ========================= -->
+
+    <div class="right-column">
+
+        <!-- QUICK NOTES -->
+
+        <section class="widget notes-widget" data-view="notes">
+
+            <div class="widget-header">
+
+                <h2>Quick Notes</h2>
+
+            </div>
+
+            <textarea
+
+                id="quickNotes"
+
+                placeholder="Write something...">
+
+            </textarea>
+
+        </section>
+
+        <!-- MEMORIES -->
+
+        <section class="widget memories-widget" data-view="memories">
+
+            <div class="widget-header">
+
+                <h2>Memories</h2>
+
+                <button id="addMemoryBtn" class="widget-btn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Memory
+
+                </button>
+
+            </div>
+
+            <div class="memories-tabs">
+
+                <button class="memories-tab active" data-memories-tab="mine">My Memories</button>
+                <button class="memories-tab" data-memories-tab="public">
+                    <i class="fa-solid fa-globe"></i> Team Gallery
+                </button>
+
+            </div>
+
+            <div id="memoryGallery">
+
+                <!-- JS yaratadi -->
+
+            </div>
+
+        </section>
+
+    </div>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- CALENDAR VIEW -->
+<!-- ===================================================== -->
+
+<section class="widget calendar-view" data-view="calendar">
+
+    <div class="widget-header">
+
+        <h2 id="calendarMonthLabel">Calendar</h2>
+
+        <div class="calendar-nav">
+            <button id="calendarPrevMonth" class="widget-btn"><i class="fa-solid fa-chevron-left"></i></button>
+            <button id="calendarToday" class="widget-btn">Today</button>
+            <button id="calendarNextMonth" class="widget-btn"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+    </div>
+
+    <div class="calendar-view-tabs">
+
+        <button class="calendar-view-tab active" data-cal-view="month">Month</button>
+        <button class="calendar-view-tab" data-cal-view="week">Week</button>
+        <button class="calendar-view-tab" data-cal-view="agenda">Agenda</button>
+
+        <button id="calendarAddEventBtn" class="widget-btn" style="margin-left:auto;">
+            <i class="fa-solid fa-plus"></i>
+            Add Event
+        </button>
+
+    </div>
+
+    <div id="calendarGrid" class="calendar-grid">
+        <!-- JS yaratadi (Month view) -->
+    </div>
+
+    <div id="calendarWeekGrid" class="calendar-week-grid" style="display:none;">
+        <!-- JS yaratadi (Week view) -->
+    </div>
+
+    <div id="calendarAgenda" class="calendar-agenda" style="display:none;">
+        <!-- JS yaratadi (Agenda / Timeline view) -->
+    </div>
+
+    <!-- DAY DETAIL PANEL -->
+
+    <div id="calendarDayPanel" class="calendar-day-panel" style="display:none;">
+
+        <div class="calendar-day-panel-header">
+            <h3 id="calendarDayPanelDate">Day</h3>
+            <button id="calendarDayPanelClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div id="calendarDayPanelList" class="calendar-day-panel-list">
+            <!-- JS yaratadi -->
+        </div>
+
+        <form id="calendarEventForm" class="calendar-event-form">
+
+            <input type="hidden" id="calendarEventDate">
+
+            <input id="calendarEventTitle" type="text" placeholder="Event title" required>
+            <input id="calendarEventTime" type="time">
+
+            <button type="submit" class="primary-btn">Add Event</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- SETTINGS VIEW -->
+<!-- ===================================================== -->
+
+<section class="widget settings-view" data-view="settings">
+
+    <div class="widget-header">
+        <h2>Settings</h2>
+        <button id="logoutBtn" class="widget-btn danger-btn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </button>
+    </div>
+
+    <div class="settings-form">
+
+        <label for="settingsName">Name</label>
+        <input id="settingsName" type="text" placeholder="Your name">
+
+        <button id="settingsSaveProfile" class="primary-btn">Save Profile</button>
+
+        <hr>
+
+        <h3>Data</h3>
+
+        <div class="settings-actions">
+
+            <button id="settingsExport" class="secondary-btn">
+                <i class="fa-solid fa-download"></i>
+                Export Backup (JSON)
+            </button>
+
+            <label class="secondary-btn" for="settingsImport">
+                <i class="fa-solid fa-upload"></i>
+                Import Backup
+            </label>
+            <input id="settingsImport" type="file" accept="application/json" style="display:none;">
+
+            <button id="settingsReset" class="secondary-btn danger-btn">
+                <i class="fa-solid fa-trash"></i>
+                Reset All Data
+            </button>
+
+            <button id="settingsExportPdf" class="secondary-btn">
+                <i class="fa-solid fa-file-pdf"></i>
+                Export Dashboard Summary (PDF)
+            </button>
+
+        </div>
+
+        <hr>
+
+        <h3><i class="fa-solid fa-keyboard"></i> Keyboard Shortcuts</h3>
+
+        <div class="shortcuts-list">
+
+            <div><kbd>Ctrl</kbd> + <kbd>K</kbd> <span>Open Command Palette</span></div>
+            <div><kbd>N</kbd> <span>New Task</span></div>
+            <div><kbd>Esc</kbd> <span>Close any modal / dialog</span></div>
+
+        </div>
+
+        <hr>
+
+        <h3><i class="fa-solid fa-wand-magic-sparkles"></i> AI (Optional)</h3>
+
+        <p class="ai-settings-note">
+            Add your own <strong>free</strong> Google Gemini API key to get real
+            AI-generated suggestions on the Dashboard instead of the built-in
+            rule-based ones. Get one at
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com/app/apikey</a>
+            (no credit card needed).
+            <strong>Your key is stored only in this browser's local storage</strong> —
+            it is never sent anywhere except directly to Google's Gemini API, and it is
+            <strong>not</strong> included in Export Backup. Do not share this
+            browser/device if you don't want others to use your key.
+        </p>
+
+        <label for="settingsAiKey">Gemini API Key</label>
+        <input id="settingsAiKey" type="password" placeholder="AIza...">
+
+        <div class="settings-actions">
+
+            <button id="settingsAiSave" class="primary-btn">Save Key</button>
+            <button id="settingsAiTest" class="secondary-btn">Test Connection</button>
+            <button id="settingsAiClear" class="secondary-btn danger-btn">Remove Key</button>
+
+        </div>
+
+        <p id="settingsAiStatus" class="ai-settings-status"></p>
+
+    </div>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- LEADERBOARD -->
+<!-- ===================================================== -->
+
+<section class="widget leaderboard-view" data-view="leaderboard">
+
+    <div class="widget-header">
+        <h2><i class="fa-solid fa-ranking-star"></i> Leaderboard</h2>
+        <span class="widget-subtitle" id="leaderboardStatus">Live</span>
+    </div>
+
+    <div id="leaderboardList" class="leaderboard-list">
+        <!-- JS yaratadi -->
+    </div>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- FLOATING ACTION BUTTON -->
+<!-- ===================================================== -->
+<div
+class="floating-btn"
+onclick="Modal.open('taskModal')">
+
+<i class="fa-solid fa-plus"></i>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- TOAST -->
+<!-- ===================================================== -->
+
+<div id="toastContainer"></div>
+
+<!-- ===================================================== -->
+<!-- COMMAND PALETTE (Ctrl/Cmd + K) -->
+<!-- ===================================================== -->
+
+<div id="commandPalette" class="command-palette-overlay">
+
+    <div class="command-palette">
+
+        <div class="command-palette-input-row">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input id="commandInput" type="text" placeholder="Type a command or search...">
+
+            <kbd>Esc</kbd>
+
+        </div>
+
+        <div id="commandResults" class="command-results">
+            <!-- JS yaratadi -->
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- ADD TASK MODAL -->
+<!-- ===================================================== -->
+
+<div id="taskModal" class="modal-overlay">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <h2>Add Task</h2>
+
+            <button
+                type="button"
+                onclick="Modal.close('taskModal')">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <form
+            id="taskForm"
+            class="modal-body">
+
+            <input
+                id="taskTitle"
+                type="text"
+                placeholder="Task title"
+                required>
+
+            <select id="taskPriority">
+
+                <option value="low">Low</option>
+
+                <option value="medium" selected>Medium</option>
+
+                <option value="high">High</option>
+
+            </select>
+
+            <select id="taskCategory">
+
+                <option>General</option>
+                <option>Study</option>
+                <option>Work</option>
+                <option>Personal</option>
+                <option>Health</option>
+
+            </select>
+
+            <input
+                id="taskDate"
+                type="date">
+
+            <input
+                id="taskTags"
+                type="text"
+                placeholder="Tags (comma separated)">
+
+            <input
+                id="taskReminder"
+                type="datetime-local"
+                title="Reminder">
+
+            <select id="taskRepeat" title="Repeat">
+
+                <option value="none" selected>No Repeat</option>
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+
+            </select>
+
+            <button type="submit">
+
+                Add Task
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+EDIT TASK MODAL
+===================================================== -->
+
+<div id="editTaskModal" class="modal-overlay">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <h2>Edit Task</h2>
+
+            <button
+                type="button"
+                onclick="Modal.close('editTaskModal')">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <form
+            id="editTaskForm"
+            class="modal-body">
+
+            <input
+                id="editTaskTitle"
+                type="text"
+                placeholder="Task title"
+                required>
+
+            <select id="editTaskPriority">
+
+                <option value="low">Low</option>
+
+                <option value="medium">Medium</option>
+
+                <option value="high">High</option>
+
+            </select>
+
+            <select id="editTaskCategory">
+
+                <option>General</option>
+                <option>Study</option>
+                <option>Work</option>
+                <option>Personal</option>
+                <option>Health</option>
+
+            </select>
+
+            <input
+                id="editTaskDate"
+                type="date">
+
+            <input
+                id="editTaskTags"
+                type="text"
+                placeholder="Tags (comma separated)">
+
+            <input
+                id="editTaskReminder"
+                type="datetime-local"
+                title="Reminder">
+
+            <select id="editTaskRepeat" title="Repeat">
+
+                <option value="none">No Repeat</option>
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+
+            </select>
+
+            <button type="submit">
+
+                Save Changes
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</div>
+<!-- =====================================================
+DELETE CONFIRM MODAL
+===================================================== -->
+
+<div id="deleteModal" class="modal-overlay">
+
+    <div class="modal small-modal">
+
+        <div class="modal-header">
+
+            <h2>Delete Task</h2>
+
+            <button
+                type="button"
+                onclick="Modal.close('deleteModal')">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <p>
+                Are you sure you want to delete this task?
+            </p>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    onclick="Modal.close('deleteModal')">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    type="button"
+                    id="confirmDelete"
+                    class="danger-btn">
+
+                    Delete
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- MEMORY MODAL -->
+<!-- ===================================================== -->
+
+<div class="modal-overlay" id="memoryModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <h2>Add Memory</h2>
+
+            <button id="closeMemoryModal">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <input
+                id="memoryTitle"
+                type="text"
+                placeholder="Memory title">
+
+            <textarea
+                id="memoryDescription"
+                placeholder="Write about this memory..."></textarea>
+
+            <input
+                id="memoryImage"
+                type="file"
+                accept="image/*">
+
+            <button id="saveMemory">
+
+                Save Memory
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- FOOTER -->
+<!-- ===================================================== -->
+
+<footer class="footer">
+
+    <p>
+
+        © 2026 LifeOS
+
+        •
+
+        Built with N❤️
+
+    </p>
+
+</footer>
+
+</section>
+
+</main>
+
+<!-- ===================================================== -->
+<!-- LIBRARIES -->
+<!-- ===================================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
+
+<!-- Supabase (Cloud sync + Realtime) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+
+<!-- ===================================================== -->
+<!-- JS -->
+<!-- ===================================================== -->
+
+<script src="js/storage.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/habits.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/study.js"></script>
+<script src="js/wellness.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/memories.js"></script>
+<script src="js/gamification.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/supabase-sync.js"></script>
+<script src="js/supabase-db.js"></script>
+<script src="js/supabase-realtime.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+<script src="js/command-palette.js"></script>
+<script src="js/analytics.js"></script>
+
+</body>
+</html>
+
+
+
+

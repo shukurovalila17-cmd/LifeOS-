@@ -1,0 +1,16 @@
+{
+  "name": "LifeOS - Personal Productivity OS",
+  "short_name": "LifeOS",
+  "description": "Tasks, Habits, Study Hub, Calendar, Analytics and more, all in one place.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FCFAFD",
+  "theme_color": "#12284C",
+  "icons": [
+    {
+      "src": "assets/images/avatar.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

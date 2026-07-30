@@ -1,0 +1,55 @@
+{
+  "version": "1.0.0",
+  "profile": {
+    "name": "Nilufar",
+    "avatar": "",
+    "theme": "light",
+    "language": "en"
+  },
+  "dashboard": {},
+  "tasks": [
+    {
+      "id": "sample-task-1",
+      "title": "Finish MentorAI roadmap page",
+      "completed": false,
+      "priority": "high",
+      "category": "Work",
+      "dueDate": "2026-07-20",
+      "createdAt": 1752480000000
+    },
+    {
+      "id": "sample-task-2",
+      "title": "IELTS vocabulary practice",
+      "completed": true,
+      "priority": "medium",
+      "category": "Study",
+      "dueDate": "2026-07-15",
+      "createdAt": 1752393600000
+    }
+  ],
+  "habits": [
+    {
+      "id": "sample-habit-1",
+      "name": "Read 20 minutes",
+      "streak": 4,
+      "completedToday": false,
+      "createdAt": 1752307200000
+    }
+  ],
+  "calendar": [],
+  "study": [],
+  "journal": [],
+  "water": [],
+  "sleep": [],
+  "mood": [],
+  "memories": [
+    {
+      "id": "sample-memory-1",
+      "title": "First LifeOS prototype",
+      "description": "Started building the dashboard layout today.",
+      "image": "",
+      "createdAt": 1752307200000
+    }
+  ],
+  "settings": {}
+}
